@@ -27,7 +27,8 @@ TEST_DATA_FILES = set()
 EXAMPLE_FILES = {'local_service.py'}
 DIAGNOSTIC_FILES = set()
 SOURCE_FILES = ({'README.md', 'LICENSE', 'CHANGELOG.md', 'docs/api.md',
-                 'scripts/check_distribution.py', 'scripts/check_release.py'}
+                 'docs/native-toolchain.md', 'scripts/check_distribution.py',
+                 'scripts/check_release.py', 'scripts/check_native.sh'}
                 | {f'src/{name}' for name in PACKAGE_FILES}
                 | {f'tests/{name}' for name in TEST_FILES}
                 | {f'examples/{name}' for name in EXAMPLE_FILES})
