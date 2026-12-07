@@ -33,3 +33,9 @@ members = []
 
 [tool.uv.build-backend]
 source-include = ["tests/**", "docs/**", "examples/**", "scripts/**", "LICENSE", "README.md", "CHANGELOG.md"]
+
+[dependency-groups]
+native = ["peaches==0.6.0"]
+
+[tool.evok.sources]
+requ = { index = true }
