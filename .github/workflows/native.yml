@@ -10,39 +10,6 @@ permissions:
 
 jobs:
   native:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: wispsy/evok
-          ref: 0b7211f412e3a4d3c90af483ef47b82f500ce06b
-          path: candidate-evok
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
-        with:
-          version: '0.13.9'
-          python-version: '3.14'
-          enable-cache: false
-      - name: Install the Evok release candidate
-        run: |
-          mv candidate-evok "$RUNNER_TEMP/"
-          uv build --wheel --offline --no-sources "$RUNNER_TEMP/candidate-evok" --out-dir "$RUNNER_TEMP/candidate-dist"
-          uv venv --python 3.14 "$RUNNER_TEMP/evok"
-          uv pip install --python "$RUNNER_TEMP/evok/bin/python" \
-            "$RUNNER_TEMP/candidate-dist"/evok-*.whl 'evok-build==0.1.1'
-      - name: Check the locked native workflow
-        run: >-
-          bash scripts/check_native.sh "$RUNNER_TEMP/evok/bin/ev"
-          "$RUNNER_TEMP/native"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: native-qualification
-          path: |
-            ${{ runner.temp }}/native/*.json
-            ${{ runner.temp }}/native/evok.lock
-          if-no-files-found: ignore
+    uses: wispsy/.github/.github/workflows/development-profile-v1.yml@0eb8dd3117afc1ba2e2afe2722aa9bd7ddadd98b
+    with:
+      python-version: '3.14'
