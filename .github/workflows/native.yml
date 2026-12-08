@@ -10,6 +10,6 @@ permissions:
 
 jobs:
   native:
-    uses: wispsy/.github/.github/workflows/development-profile-v1.yml@b178c382b71dc92889889a99c1d8e8fc08dfca86
+    uses: wispsy/.github/.github/workflows/development-profile-v1.yml@0eb8dd3117afc1ba2e2afe2722aa9bd7ddadd98b
     with:
       python-version: '3.14'
