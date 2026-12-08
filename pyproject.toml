@@ -25,13 +25,13 @@ Repository = "https://github.com/wispsy/apiconn"
 Issues = "https://github.com/wispsy/apiconn/issues"
 
 [build-system]
-requires = ["uv_build>=0.13.6,<0.14.0"]
-build-backend = "uv_build"
+requires = ["evok-build>=0.1.1,<0.2"]
+build-backend = "evok_build.backend"
 
 [tool.evok.workspace]
 members = []
 
-[tool.uv.build-backend]
+[tool.evok-build]
 source-include = ["tests/**", "docs/**", "examples/**", "scripts/**", "LICENSE", "README.md", "CHANGELOG.md"]
 
 [dependency-groups]

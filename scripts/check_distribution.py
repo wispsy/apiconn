@@ -194,11 +194,10 @@ def main() -> None:
     verify_metadata(files[f'{dist_info}/METADATA'], (root / 'README.md').read_bytes(), version)
     verify_record(files, dist_info)
     archived = source_files(source, f'apiconn-{version}')
-    expected_source = SOURCE_FILES | {'PKG-INFO', 'pyproject.toml', 'pyproject.toml.orig'}
+    expected_source = SOURCE_FILES | {'PKG-INFO', 'pyproject.toml'}
     require(set(archived) == expected_source, f'sdist allowlist differs: {set(archived) ^ expected_source}')
     for name in SOURCE_FILES:
         require(archived[name] == (root / name).read_bytes(), f'sdist source differs: {name}')
-    require(archived['pyproject.toml.orig'] == (root / 'pyproject.toml').read_bytes(), 'original configuration differs')
     require(tomllib.loads(archived['pyproject.toml'].decode()) == config, 'sdist configuration semantics differ')
     require(archived['PKG-INFO'] == files[f'{dist_info}/METADATA'], 'sdist and wheel metadata differ')
     with tempfile.TemporaryDirectory(prefix='apiconn-distributions-') as temporary:
@@ -212,8 +211,6 @@ def main() -> None:
                 == {name: data for name, data in files.items() if name not in build_headers},
                 'source rebuild package, license or metadata bytes differ')
         rebuilt_metadata = BytesParser(policy=default).parsebytes(rebuilt[f'{dist_info}/WHEEL'])
-        # The declared backend range can resolve a newer uv_build than the
-        # invoking uv binary. Only the build-tool Generator header may differ.
         require([(key, value) for key, value in rebuilt_metadata.items() if key != 'Generator']
                 == [(key, value) for key, value in wheel_metadata.items() if key != 'Generator'],
                 'source rebuild wheel compatibility metadata differs')
