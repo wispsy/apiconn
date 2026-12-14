@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local evok environment and CI receipts
+.evok/
+evok.lock
+.pilot-reports/

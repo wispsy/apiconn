@@ -26,9 +26,9 @@ TEST_FILES = {'test_rest.py', 'test_graphql_pagination.py'}
 TEST_DATA_FILES = set()
 EXAMPLE_FILES = {'local_service.py'}
 DIAGNOSTIC_FILES = set()
-SOURCE_FILES = ({'README.md', 'LICENSE', 'CHANGELOG.md', 'docs/api.md',
+SOURCE_FILES = ({'README.md', 'README-pypi.md', 'docs/assets/apiconn-avatar.png', 'LICENSE', 'CHANGELOG.md', 'docs/api.md',
                  'docs/native-toolchain.md', 'scripts/check_distribution.py',
-                 'scripts/check_release.py', 'scripts/check_native.sh'}
+                 'scripts/check_release.py', 'scripts/verify.py'}
                 | {f'src/{name}' for name in PACKAGE_FILES}
                 | {f'tests/{name}' for name in TEST_FILES}
                 | {f'examples/{name}' for name in EXAMPLE_FILES})
@@ -111,16 +111,23 @@ def verify_record(files: dict[str, bytes], dist_info: str) -> None:
 def verify_install(artifact: Path, sandbox: Path, root: Path, version: str) -> None:
     sandbox.mkdir()
     environment = sandbox / 'environment'
-    venv.EnvBuilder(with_pip=False).create(environment)
+    venv.EnvBuilder(with_pip=True).create(environment)
     python = environment / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
     # Resolve the released transport from the public index, never a sibling checkout.
-    run(['uv', 'pip', 'install', '--python', str(python), '--index-url',
-         'https://pypi.org/simple', 'requ==0.2.0'], cwd=sandbox)
+    pip = [str(python), '-m', 'pip', '--isolated', '--disable-pip-version-check']
+    install = [*pip, 'install', '--index-url', 'https://pypi.org/simple/']
+    transport = sandbox / 'transport.txt'
+    transport.write_text(
+        'requ==0.2.0 --hash=sha256:f9ff0c66e2734e5ff7e2cf463df4065f29d1a7579cd8cfef9e53c6f3bec097c5\n',
+        encoding='utf-8',
+    )
+    run([*install, '--only-binary=:all:', '--require-hashes', '-r', str(transport)], cwd=sandbox)
     # Source installation may resolve only the already-declared build backend.
-    args = ['uv', 'pip', 'install', '--python', str(python), '--no-deps']
+    args = [*install, '--no-deps']
     if artifact.suffix == '.whl':
         args.append('--no-index')
     run([*args, str(artifact)], cwd=sandbox)
+    run([*pip, 'check'], cwd=sandbox)
     probe = (
         'import apiconn, requ, importlib.metadata, json; '
         'print(json.dumps({"file": apiconn.__file__, "version": apiconn.__version__, '
@@ -162,6 +169,7 @@ def verify_install(artifact: Path, sandbox: Path, root: Path, version: str) -> N
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--ev', type=Path, required=True)
     parser.add_argument('--tag', default='')
     parser.add_argument('--output-dir', type=Path, default=Path('dist'))
     args = parser.parse_args()
@@ -177,8 +185,8 @@ def main() -> None:
     source = output / f'apiconn-{version}.tar.gz'
     require({path.name for path in output.iterdir()} <= {wheel.name, source.name, '.gitignore'},
             'output directory contains unexpected files; use an empty build directory')
-    run(['uv', 'build', '--sdist', '--wheel', '--no-create-gitignore',
-         '--out-dir', str(output), str(root)], cwd=root)
+    ev = str(args.ev.resolve())
+    run([ev, 'build', '--backend', 'declared', '--dist', str(output), str(root)], cwd=root)
     require(wheel.is_file() and source.is_file(), 'expected distributions were not built')
     files = wheel_files(wheel)
     dist_info = f'apiconn-{version}.dist-info'
@@ -191,7 +199,7 @@ def main() -> None:
     wheel_metadata = BytesParser(policy=default).parsebytes(files[f'{dist_info}/WHEEL'])
     require(wheel_metadata.get('Root-Is-Purelib') == 'true', 'wheel must be pure Python')
     require(wheel_metadata.get_all('Tag') == ['py3-none-any'], 'unexpected wheel tag')
-    verify_metadata(files[f'{dist_info}/METADATA'], (root / 'README.md').read_bytes(), version)
+    verify_metadata(files[f'{dist_info}/METADATA'], (root / config['project']['readme']).read_bytes(), version)
     verify_record(files, dist_info)
     archived = source_files(source, f'apiconn-{version}')
     expected_source = SOURCE_FILES | {'PKG-INFO', 'pyproject.toml'}
@@ -203,7 +211,10 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix='apiconn-distributions-') as temporary:
         sandbox = Path(temporary)
         rebuild = sandbox / 'rebuild'
-        run(['uv', 'build', '--wheel', '--no-create-gitignore', '--out-dir', str(rebuild), str(source)], cwd=sandbox)
+        with tarfile.open(source, 'r:gz') as archive:
+            archive.extractall(sandbox / 'archive', filter='data')
+        run([ev, 'build', '--backend', 'declared', '--dist', str(rebuild),
+             str(sandbox / 'archive' / f'apiconn-{version}')], cwd=sandbox)
         rebuilt = wheel_files(rebuild / wheel.name)
         require(set(rebuilt) == expected_wheel, 'source rebuild allowlist differs')
         build_headers = {f'{dist_info}/WHEEL', f'{dist_info}/RECORD'}
