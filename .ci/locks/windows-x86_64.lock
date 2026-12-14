@@ -3,7 +3,7 @@
     {
       "name": "apiconn",
       "path": ".",
-      "sha256": "1404096b59105a4303648a052b351988c2e78567ee5a5c09aee692296aafe7db"
+      "sha256": "75e6ccd2d397225dfd231ab8ac5a9a555e4fb4b6e9a2102f59416445dcb3ece6"
     }
   ],
   "index": "https://pypi.org/simple/",

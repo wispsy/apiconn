@@ -28,7 +28,7 @@ Changelog = "https://github.com/wispsy/apiconn/blob/main/CHANGELOG.md"
 Issues = "https://github.com/wispsy/apiconn/issues"
 
 [build-system]
-requires = ["evok-build==0.1.1"]
+requires = ["evok-build==0.2.0"]
 build-backend = "evok_build.backend"
 
 [tool.evok.workspace]
