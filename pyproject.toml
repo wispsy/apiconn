@@ -2,7 +2,8 @@
 name = "apiconn"
 version = "0.1.1"
 description = "Operation-first REST and GraphQL API connections over requ"
-readme = "README.md"
+readme = "README-pypi.md"
+keywords = ["api-client", "rest-api", "graphql", "http-client", "pagination"]
 authors = [
     { name = "ellainng", email = "299958882+ellainng@users.noreply.github.com" }
 ]
@@ -22,6 +23,8 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/wispsy/apiconn"
 Repository = "https://github.com/wispsy/apiconn"
+Documentation = "https://github.com/wispsy/apiconn/blob/main/docs/api.md"
+Changelog = "https://github.com/wispsy/apiconn/blob/main/CHANGELOG.md"
 Issues = "https://github.com/wispsy/apiconn/issues"
 
 [build-system]
@@ -32,7 +35,7 @@ build-backend = "evok_build.backend"
 members = []
 
 [tool.evok-build]
-source-include = ["tests/**", "docs/**", "examples/**", "scripts/**", "LICENSE", "README.md", "CHANGELOG.md"]
+source-include = ["tests/**", "docs/**", "examples/**", "scripts/**", "LICENSE", "README.md", "README-pypi.md", "CHANGELOG.md"]
 
 [dependency-groups]
 native = ["peaches==0.6.0"]

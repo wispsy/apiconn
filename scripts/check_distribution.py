@@ -26,7 +26,7 @@ TEST_FILES = {'test_rest.py', 'test_graphql_pagination.py'}
 TEST_DATA_FILES = set()
 EXAMPLE_FILES = {'local_service.py'}
 DIAGNOSTIC_FILES = set()
-SOURCE_FILES = ({'README.md', 'LICENSE', 'CHANGELOG.md', 'docs/api.md',
+SOURCE_FILES = ({'README.md', 'README-pypi.md', 'docs/assets/apiconn-avatar.png', 'LICENSE', 'CHANGELOG.md', 'docs/api.md',
                  'docs/native-toolchain.md', 'scripts/check_distribution.py',
                  'scripts/check_release.py', 'scripts/check_native.sh'}
                 | {f'src/{name}' for name in PACKAGE_FILES}
@@ -191,7 +191,7 @@ def main() -> None:
     wheel_metadata = BytesParser(policy=default).parsebytes(files[f'{dist_info}/WHEEL'])
     require(wheel_metadata.get('Root-Is-Purelib') == 'true', 'wheel must be pure Python')
     require(wheel_metadata.get_all('Tag') == ['py3-none-any'], 'unexpected wheel tag')
-    verify_metadata(files[f'{dist_info}/METADATA'], (root / 'README.md').read_bytes(), version)
+    verify_metadata(files[f'{dist_info}/METADATA'], (root / config['project']['readme']).read_bytes(), version)
     verify_record(files, dist_info)
     archived = source_files(source, f'apiconn-{version}')
     expected_source = SOURCE_FILES | {'PKG-INFO', 'pyproject.toml'}
