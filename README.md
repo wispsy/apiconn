@@ -5,6 +5,7 @@
     </td>
     <td valign="middle">
       <h1>apiconn</h1>
+      <a href=".github/CI-APPROVAL.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-approval-lightgrey" alt="CI 🍑: approval required" /></a>
       <a href="https://pypi.org/project/apiconn/"><img src="https://img.shields.io/pypi/v/apiconn" alt="PyPI version" /></a>
       <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
     </td>
@@ -65,7 +66,7 @@ Run [the local service example](examples/local_service.py) without external
 credentials. `expose-api` serves APIs; apiconn consumes them. Other Wispsy packages
 are optional consumers, not core dependencies.
 
-Development: `uv sync`, then
-`uv run python -W error::ResourceWarning -m unittest discover -s tests -v`.
-Verify exact archives and independent installations with
-`uv run python scripts/check_distribution.py`.
+## Development
+
+With CPython 3.14, run `python scripts/verify.py` in a clean checkout.
+See [native toolchain verification](docs/native-toolchain.md) for details.

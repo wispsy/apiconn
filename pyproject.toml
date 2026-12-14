@@ -28,7 +28,7 @@ Changelog = "https://github.com/wispsy/apiconn/blob/main/CHANGELOG.md"
 Issues = "https://github.com/wispsy/apiconn/issues"
 
 [build-system]
-requires = ["evok-build>=0.1.1,<0.2"]
+requires = ["evok-build==0.1.1"]
 build-backend = "evok_build.backend"
 
 [tool.evok.workspace]
@@ -38,7 +38,7 @@ members = []
 source-include = ["tests/**", "docs/**", "examples/**", "scripts/**", "LICENSE", "README.md", "README-pypi.md", "CHANGELOG.md"]
 
 [dependency-groups]
-native = ["peaches==0.6.0"]
+native = ["peaches==0.7.0"]
 
 [tool.evok.sources]
 requ = { index = true }

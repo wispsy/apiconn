@@ -1,8 +1,15 @@
 {
+  "editables": [
+    {
+      "name": "apiconn",
+      "path": ".",
+      "sha256": "1404096b59105a4303648a052b351988c2e78567ee5a5c09aee692296aafe7db"
+    }
+  ],
   "index": "https://pypi.org/simple/",
   "project": {
     "dependencies": [
-      "peaches==0.6.0",
+      "peaches==0.7.0",
       "requ>=0.2.0,<0.3.0"
     ],
     "groups": [
@@ -14,6 +21,10 @@
     "markers": [],
     "python": [
       [
+        ">=3.11",
+        true
+      ],
+      [
         ">=3.12",
         true
       ],
@@ -23,14 +34,14 @@
       ]
     ],
     "target": {
-      "architecture": "x86_64",
+      "architecture": "arm64",
       "debug": false,
       "free_threaded": false,
       "implementation": "cpython",
-      "platform": "linux",
+      "platform": "macos",
       "platform_build": null,
       "platform_release": null,
-      "platform_version": "2.28",
+      "platform_version": null,
       "python": "3.14"
     }
   },
@@ -43,10 +54,10 @@
       "url": "https://files.pythonhosted.org/packages/62/67/848010fecd908c0db65acdd42d84257acf23c9dfd5ba75d425fec24cb9b5/parse_py3-0.1.0-py3-none-any.whl"
     },
     {
-      "filename": "peaches-0.6.0-py3-none-any.whl",
-      "metadata_sha256": "3788df73424b21896826a719e3d90d5112882d4a4a9005b8354e66d65cfda0cf",
-      "sha256": "53ddf9e67feac76e56eea1b3653bd3a8441212095e8427e77001760297febf4f",
-      "url": "https://files.pythonhosted.org/packages/c9/29/9243dabaadd745d0790da6e20b10948febd73f8918d7d72e8f33a46282f5/peaches-0.6.0-py3-none-any.whl"
+      "filename": "peaches-0.7.0-py3-none-any.whl",
+      "metadata_sha256": "242d41078a1b145dd7a3882b00545ffd21f8c68c7717201753f72fe2f076efd9",
+      "sha256": "076525a15a7f302ae7b0e9bb511b57db07ea5260e933fe46f4794377b88e06f5",
+      "url": "https://files.pythonhosted.org/packages/8e/55/bbb58e15895249b42f6adb9c3c2893a54b81652d68372d1b3c09874254f8/peaches-0.7.0-py3-none-any.whl"
     },
     {
       "filename": "requ-0.2.0-py3-none-any.whl",

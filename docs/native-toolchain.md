@@ -1,15 +1,25 @@
-## Native toolchain qualification
+## Native toolchain verification
 
-The [native CI workflow](../.github/workflows/native.yml) exercises this checkout
-through Wispsy Development Profile v1, with the published Evok 0.7.0,
-Peaches 0.6.0, and Evok Build 0.1.1 wheels. The wheel selections are committed in
-[the native lock snapshot](../.github/locks/native-python-3.14.lock). It verifies the development environment, runs Peaches syntax and
-Wispsy Core v1 checks, executes the existing unittest suite with worker line
-coverage, and independently installs both native build artifacts. It also\nchecks that requ resolves from PyPI and that sync repairs a damaged installation.
-The reference [checks workflow](../.github/workflows/checks.yaml) continues to
-validate the distribution and run the cross-platform unittest suite.
+Use CPython 3.14 in a clean checkout:
 
-Apiconn uses Evok Build as its declared backend. The independent distribution
-checks cover exact wheel contents, metadata, the source rebuild, and installed
-behavior. Reverting the native workflow caller restores its previous CI setup.
-The backend migration can be reverted separately.
+```sh
+python scripts/verify.py
+```
+
+The verifier bootstraps published, hash-pinned `evok` and `evok-build` in a
+temporary environment. The platform lock supplies `peaches` and the released
+`requ` wheel. Verification includes syntax and lint checks, the strict unittest
+suite, `peaches` coverage, and fresh installs of both exact distributions. The
+distribution check also verifies the wheel RECORD and rebuilds from the sdist.
+Reports include the tested Git commit.
+
+Use `--mode tests` or `--mode distribution` to run only one part. For the extra
+registry and repair check, use `--mode native` in a disposable checkout; it
+deliberately damages the managed `requ` installation, then repairs it with
+`evok sync`. Standard tools may be used for independent local comparisons;
+they are not needed to run hosted verification.
+
+On GitHub, PR checks wait for explicit approval before runners are assigned.
+On GitLab, open a branch pipeline manually and then start the verification job.
+Neither forge starts a runner on a push to main. Publication is a separate,
+explicit GitHub dispatch from a qualified protected tag.
