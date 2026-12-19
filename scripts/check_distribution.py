@@ -26,7 +26,7 @@ TEST_FILES = {'test_rest.py', 'test_graphql_pagination.py'}
 TEST_DATA_FILES = set()
 EXAMPLE_FILES = {'local_service.py'}
 DIAGNOSTIC_FILES = set()
-SOURCE_FILES = ({'README.md', 'README-pypi.md', 'docs/assets/apiconn-avatar.png', 'LICENSE', 'CHANGELOG.md', 'docs/api.md',
+SOURCE_FILES = ({'README.md', 'docs/assets/apiconn-avatar.png', 'LICENSE', 'CHANGELOG.md', 'docs/api.md',
                  'docs/native-toolchain.md', 'scripts/check_distribution.py',
                  'scripts/check_release.py', 'scripts/verify.py'}
                 | {f'src/{name}' for name in PACKAGE_FILES}

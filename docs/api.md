@@ -4,7 +4,7 @@
 synchronous REST connection. `API.graphql(endpoint_url, ...)` selects a GraphQL
 endpoint. `AsyncAPI.rest` / `AsyncAPI.graphql` use `requ.AsyncClient`; their call,
 request, query, mutate and resource methods are awaited. Pagination uses `async for`.
-Python 3.14+ is required. The only runtime dependency is `requ>=0.1.0,<0.2.0`.
+Python 3.14+ is required. The only runtime dependency is `requ>=0.2.0,<0.3.0`.
 
 ## Transport ownership
 

@@ -1,13 +1,13 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="docs/assets/apiconn-avatar.png" width="75" alt="apiconn mark" />
+      <img src="https://raw.githubusercontent.com/wispsy/apiconn/main/docs/assets/apiconn-avatar.png" width="75" alt="apiconn mark" />
     </td>
     <td valign="middle">
       <h1>apiconn</h1>
-      <a href=".github/CI-APPROVAL.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-approval-lightgrey" alt="CI 🍑: approval required" /></a>
-      <a href="https://pypi.org/project/apiconn/"><img src="https://img.shields.io/pypi/v/apiconn" alt="PyPI version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+      <a href="https://github.com/wispsy/apiconn/commits/main/"><img src="https://img.shields.io/github/checks-status/wispsy/apiconn/main?label=CI%20%F0%9F%8D%91" alt="CI 🍑" /></a>
+      <a href="https://pypi.org/project/apiconn/"><img src="https://img.shields.io/pypi/v/apiconn?label=pypi" alt="pypi" /></a>
+      <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python 3.14+" /></a>
     </td>
   </tr>
 </table>
@@ -21,11 +21,12 @@ Operation-first REST and GraphQL API connections over
 python -m pip install apiconn
 ```
 
-Or in a compatible [evok](https://github.com/wispsy/evok) project:
+With [Evok](https://github.com/wispsy/evok), add the package to your project's
+dependencies in `pyproject.toml` and run the installer.
 
 ```sh
-ev add apiconn
 ev install
+ev exec python -c "from apiconn import API, AsyncAPI"
 ```
 
 ```python
@@ -61,12 +62,12 @@ requ. Its async I/O runs in worker threads; canceling an await does not undo a
 request already sent. Mutations are never automatically retried. No OAuth,
 provider discovery, caching or persistence is installed implicitly.
 
-See [the API contract](docs/api.md) for examples, bounds and error semantics.
-Run [the local service example](examples/local_service.py) without external
+See [the API contract](https://github.com/wispsy/apiconn/blob/main/docs/api.md) for examples, bounds and error semantics.
+Run [the local service example](https://github.com/wispsy/apiconn/blob/main/examples/local_service.py) without external
 credentials. `expose-api` serves APIs; apiconn consumes them. Other Wispsy packages
 are optional consumers, not core dependencies.
 
 ## Development
 
 With CPython 3.14, run `python scripts/verify.py` in a clean checkout.
-See [native toolchain verification](docs/native-toolchain.md) for details.
+See [native toolchain verification](https://github.com/wispsy/apiconn/blob/main/docs/native-toolchain.md) for details.

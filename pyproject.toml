@@ -1,8 +1,8 @@
 [project]
 name = "apiconn"
-version = "0.1.1"
+version = "0.1.2"
 description = "Operation-first REST and GraphQL API connections over requ"
-readme = "README-pypi.md"
+readme = "README.md"
 keywords = ["api-client", "rest-api", "graphql", "http-client", "pagination"]
 authors = [
     { name = "ellainng", email = "299958882+ellainng@users.noreply.github.com" }
@@ -35,7 +35,7 @@ build-backend = "evok_build.backend"
 members = []
 
 [tool.evok-build]
-source-include = ["tests/**", "docs/**", "examples/**", "scripts/**", "LICENSE", "README.md", "README-pypi.md", "CHANGELOG.md"]
+source-include = ["tests/**", "docs/**", "examples/**", "scripts/**", "LICENSE", "README.md", "CHANGELOG.md"]
 
 [dependency-groups]
 native = ["peaches==0.7.0"]
