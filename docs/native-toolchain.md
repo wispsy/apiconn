@@ -19,7 +19,12 @@ deliberately damages the managed `requ` installation, then repairs it with
 `evok sync`. Standard tools may be used for independent local comparisons;
 they are not needed to run hosted verification.
 
-On GitHub, PR checks wait for explicit approval before runners are assigned.
-On GitLab, open a branch pipeline manually and then start the verification job.
-Neither forge starts a runner on a push to main. Publication is a separate,
-explicit GitHub dispatch from a qualified protected tag.
+The private controller verifies the reviewed PR commit on Ubuntu, Apple
+silicon macOS, and Windows Server. The Wispsy Qualification App reports
+the verified result against that commit.
+
+The GitHub **Manual hosted verification** workflow uses the same verifier
+and the closest hosted images. Its macOS lane uses Apple silicon and its
+Windows image may differ from the private Windows Server installation.
+On GitLab, open a branch pipeline manually and start the verification job.
+Publication is a separate GitHub dispatch from a qualified protected tag.
